@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fulana — فلانه | كتالوج الكولكشن</title>
+  <meta name="description" content="كتالوج منتجات فلانه — تصفحي أحدث الموديلات بالألوان والمقاسات والأسعار، واختاري طلبك وابعتيه مباشرة على واتساب." />
+  <meta property="og:title" content="Fulana — فلانه | كتالوج الكولكشن" />
+  <meta property="og:description" content="تصفحي الكولكشن بالألوان والمقاسات والأسعار (خصم 10% تلقائي عند طلب 3 قطع أو أكتر) وابعتي اختيارك على واتساب." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #faf8f5;
+      --card: #ffffff;
+      --border: #e7e1d8;
+      --foreground: #1c1917;
+      --muted-foreground: #6b635b;
+      --placeholder: #9c948b;
+      --primary: #1c1917;
+      --primary-foreground: #faf8f5;
+      --secondary: #f2ede6;
+      --secondary-foreground: #292524;
+      --success: #15803d;
+      --error: #dc2626;
+      --code-foreground: #7c2d12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .swatch-ring {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--foreground);
+    }
+    .garment-sheen {
+      background-image: radial-gradient(circle at 25% 20%, rgba(255,255,255,0.22), transparent 55%),
+                        linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.18) 100%);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-receipt, #printable-receipt * { visibility: visible; }
+      #printable-receipt { position: absolute; inset: 0; padding: 24px; background: #fff; color: #111; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[var(--primary)] text-[var(--primary-foreground)] text-xs py-2 px-3 text-center font-medium">
+    خصم 10% تلقائي عند طلب 3 قطع أو أكتر • المعاينة قبل الاستلام • جميع الأسعار تُحسب بالجنيه المصري (EGP)
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm tracking-wider shrink-0">
+          F
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-1.5">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide truncate">FULANA</h1>
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold">فلانه</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">كتالوج الكولكشن — www.fulanaeg.com</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Currency Switcher -->
+        <div class="relative">
+          <select id="currency-select" aria-label="اختر العملة"
+            class="text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer">
+            <option value="EGP">EGP جنيه مصري</option>
+            <option value="SAR">SAR ريال سعودي</option>
+            <option value="AED">AED درهم إماراتي</option>
+            <option value="USD">USD دولار أمريكي</option>
+            <option value="EUR">EUR يورو</option>
+            <option value="GBP">GBP إسترليني</option>
+            <option value="KWD">KWD دينار كويتي</option>
+          </select>
+        </div>
+
+        <!-- Admin / Upload Button -->
+        <button id="open-admin-btn" type="button"
+          class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center gap-1.5 transition cursor-pointer"
+          title="إدارة المنتجات ورفع الصور">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span class="hidden sm:inline">إدارة الكتالوج</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="open-cart-btn" type="button"
+          class="relative text-xs px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span>طلبي</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-[var(--background)] text-[var(--foreground)] text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search + Category Filter Row -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pb-3 space-y-2.5">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1 min-w-0">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.1 6.1a7.5 7.5 0 0 0 10.55 10.55Z" />
+          </svg>
+          <input id="search-input" type="search" placeholder="ابحث باسم الموديل، الكود، الخامة، أو اللون..."
+            class="w-full text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] rounded-lg pr-9 pl-3 py-2 text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <div id="currency-note-banner" class="hidden text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
+          <span>عرض تقريبي بـ <strong id="currency-note-code" class="text-[var(--foreground)]"></strong> — الحساب النهائي بالجنيه المصري</span>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+  </header>
+
+  <!-- Main Catalog Grid -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div class="flex items-center justify-between gap-2 mb-4">
+      <p id="results-count" class="text-xs text-[var(--muted-foreground)]"></p>
+      <select id="sort-select" aria-label="ترتيب المنتجات"
+        class="text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[var(--foreground)] cursor-pointer">
+        <option value="featured">الأحدث / المميز</option>
+        <option value="price-asc">السعر: من الأقل للأعلى</option>
+        <option value="price-desc">السعر: من الأعلى للأقل</option>
+      </select>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+    <div id="empty-state" class="hidden text-center py-14 space-y-2">
+      <p class="text-sm font-medium text-[var(--foreground)]">مفيش موديلات مطابقة للبحث ده</p>
+      <p class="text-xs text-[var(--muted-foreground)]">جرب تمسح البحث أو تختار قسم تاني</p>
+      <button id="reset-filters-btn" type="button"
+        class="mt-2 text-xs px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+        عرض كل الموديلات
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Mobile Order Summary Bar -->
+  <div id="floating-cart-bar" class="hidden sticky bottom-3 z-20 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-xl mx-auto pointer-events-auto">
+      <button id="floating-cart-btn" type="button"
+        class="w-full rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg px-4 py-3 flex items-center justify-between gap-3 hover:opacity-95 transition cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <span id="floating-count" class="px-2 py-0.5 rounded-md bg-white/15 text-xs font-bold">0 قطع</span>
+          <span class="text-xs sm:text-sm font-semibold">مراجعة الطلب وإرسال واتساب</span>
+        </div>
+        <span id="floating-total" class="text-xs sm:text-sm font-bold tabular-nums">0 ج.م</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] py-4 px-4 text-center text-xs text-[var(--muted-foreground)] mt-6">
+    Fulana فلانه • واتساب الطلبات: <span id="footer-wa" class="font-mono text-[var(--foreground)]" dir="ltr">01111020834</span> • InstaPay · Vodafone Cash · الدفع عند الاستلام
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] px-4 py-3 flex items-center justify-between">
+        <span id="modal-sku" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+        <button id="close-product-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div id="modal-preview" class="aspect-[4/5] rounded-xl overflow-hidden border border-[var(--border)] relative flex flex-col justify-between p-4"></div>
+
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div>
+              <span id="modal-category" class="inline-block text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] mb-1.5"></span>
+              <h2 id="modal-title-ar" class="text-base sm:text-lg font-bold leading-snug"></h2>
+              <p id="modal-title-en" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-baseline justify-between gap-2">
+              <div>
+                <div id="modal-price-egp" class="text-lg font-bold tabular-nums"></div>
+                <div id="modal-price-alt" class="text-xs text-[var(--muted-foreground)] mt-0.5 hidden"></div>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">شامل المعاينة قبل الاستلام</span>
+            </div>
+
+            <div class="text-xs text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+              <p><strong class="text-[var(--foreground)]">الخامة:</strong> <span id="modal-fabric"></span></p>
+              <p id="modal-desc"></p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">اللون:</span>
+                <span id="modal-selected-color-label" class="text-[var(--muted-foreground)]"></span>
+              </div>
+              <div id="modal-colors" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">المقاس:</span>
+                <span id="modal-size-note" class="text-[var(--muted-foreground)]"></span>
+              </div>
+              <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-semibold">الكمية:</span>
+              <div class="flex items-center border border-[var(--border)] rounded-lg overflow-hidden bg-[var(--background)]">
+                <button id="modal-qty-minus" type="button" class="px-3 py-1.5 text-sm font-bold hover:bg-[var(--secondary)] cursor-pointer">−</button>
+                <span id="modal-qty-val" class="px-3.5 py-1.5 text-xs font-bold tabular-nums">1</span>
+                <button id="modal-qty-plus" type="button" class="px-3 py-1.5 text-sm font-bold hover:bg-[var(--secondary)] cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="modal-add-btn" type="button"
+            class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer">
+            إضافة إلى طلبي
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & WhatsApp Receipt Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex justify-end">
+    <div class="bg-[var(--card)] border-r border-[var(--border)] w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-4 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">سلة الطلب والريسيت</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">راجع اختياراتك وابعتها على واتساب فلانه</p>
+        </div>
+        <button id="close-cart-btn" type="button" class="p-1.5 rounded-lg hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="discount-banner" class="px-4 py-2.5 bg-[var(--background)] border-b border-[var(--border)] text-xs"></div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div id="cart-items-list" class="space-y-2.5"></div>
+
+        <div id="cart-empty" class="hidden text-center py-10 space-y-2">
+          <p class="text-sm font-medium">السلة فاضية حاليًا</p>
+          <p class="text-xs text-[var(--muted-foreground)]">اختاري الموديلات والألوان والمقاسات اللي عاجباكي من الكتالوج</p>
+        </div>
+
+        <div id="customer-form" class="hidden space-y-2.5 pt-3 border-t border-[var(--border)]">
+          <h3 class="text-xs font-bold text-[var(--foreground)]">بياناتك للتأكيد (اختياري)</h3>
+          <input id="cust-name" type="text" placeholder="الاسم"
+            class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          <input id="cust-city" type="text" placeholder="المحافظة / العنوان"
+            class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          <select id="cust-payment" class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)]">
+            <option value="الدفع عند الاستلام (معاينة قبل الاستلام)">الدفع عند الاستلام (معاينة قبل الاستلام)</option>
+            <option value="InstaPay">InstaPay</option>
+            <option value="Vodafone Cash">Vodafone Cash</option>
+          </select>
+          <textarea id="cust-notes" rows="2" placeholder="ملاحظات إضافية (ميعاد مناسب للتوصيل، استفسار مقاس...)"
+            class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)] placeholder:text-[var(--placeholder)] resize-none"></textarea>
+        </div>
+      </div>
+
+      <div id="cart-footer" class="hidden p-4 border-t border-[var(--border)] bg-[var(--background)] space-y-3">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-[var(--muted-foreground)]">
+            <span>المجموع الفرعي (<span id="sum-qty">0</span> قطعة)</span>
+            <span id="sum-subtotal" class="tabular-nums">0 ج.م</span>
+          </div>
+          <div id="sum-discount-row" class="hidden flex justify-between text-[var(--success)] font-medium">
+            <span>خصم 10% (3 قطع أو أكتر)</span>
+            <span id="sum-discount" class="tabular-nums">- 0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold pt-1.5 border-t border-[var(--border)]">
+            <span>الإجمالي بالجنيه المصري</span>
+            <span id="sum-total-egp" class="tabular-nums">0 ج.م</span>
+          </div>
+          <div id="sum-total-alt-row" class="hidden flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>يعادل تقريبًا بـ <span id="sum-alt-code"></span></span>
+            <span id="sum-total-alt" class="tabular-nums"></span>
+          </div>
+        </div>
+
+        <button id="send-whatsapp-btn" type="button"
+          class="w-full py-3 rounded-xl bg-[#16a34a] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#15803d] transition cursor-pointer">
+          <span>أوكي — إرسال الريسيت على واتساب</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="download-receipt-png-btn" type="button"
+            class="py-2 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">
+            تحميل ريسيت (صورة)
+          </button>
+          <button id="copy-receipt-btn" type="button"
+            class="py-2 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">
+            نسخ نص الطلب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / Product Manager Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-2xl rounded-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">إدارة كتالوج فلانه</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">أضف موديلات بالصور أو استورد شيت CSV أو عدل أسعار الصرف</p>
+        </div>
+        <button id="close-admin-btn" type="button" class="p-1.5 rounded-lg hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex border-b border-[var(--border)] px-4 gap-4 text-xs font-semibold">
+        <button data-admin-tab="add" class="admin-tab py-2.5 border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">إضافة موديل جديد</button>
+        <button data-admin-tab="bulk" class="admin-tab py-2.5 border-b-2 border-transparent text-[var(--muted-foreground)] cursor-pointer">استيراد / تصدير</button>
+        <button data-admin-tab="settings" class="admin-tab py-2.5 border-b-2 border-transparent text-[var(--muted-foreground)] cursor-pointer">العملات والواتساب</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <form id="add-product-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium mb-1">اسم الموديل (عربي) *</label>
+              <input id="adm-name-ar" required type="text" placeholder="مثال: كوت شتوي بجيوب وحزام"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">اسم الموديل (إنجليزي)</label>
+              <input id="adm-name-en" type="text" placeholder="Hooded Coat with Belt"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium mb-1">الكود *</label>
+              <input id="adm-sku" required type="text" placeholder="FL-115"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">القسم *</label>
+              <select id="adm-cat" class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2">
+                <option value="شتوي">شتوي</option>
+                <option value="قفاطين">قفاطين</option>
+                <option value="عبايات">عبايات</option>
+                <option value="فساتين">فساتين</option>
+                <option value="كارديجان">كارديجان</option>
+                <option value="أطقم">أطقم</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">السعر *</label>
+              <input id="adm-price" required type="number" min="1" step="any" placeholder="950"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">عملة الإدخال</label>
+              <select id="adm-price-curr" class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-2">
+                <option value="EGP">EGP (مصري)</option>
+                <option value="USD">USD → مصري</option>
+                <option value="SAR">SAR → مصري</option>
+                <option value="AED">AED → مصري</option>
+                <option value="EUR">EUR → مصري</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="adm-converted-preview" class="hidden text-xs text-[var(--muted-foreground)] bg-[var(--background)] px-3 py-1.5 rounded-lg border border-[var(--border)]"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium mb-1">الألوان (مفصولة بفاصلة)</label>
+              <input id="adm-colors" type="text" value="أسود, بيج, نبيتي" placeholder="أسود, بيج, زيتوني"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">المقاسات (مفصولة بفاصلة)</label>
+              <input id="adm-sizes" type="text" value="S, M, L, XL, 2XL" placeholder="Free Size أو M, L, XL"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium mb-1">الخامة</label>
+              <input id="adm-fabric" type="text" placeholder="قطيفة مضلعة / كتان طبيعي / شيفون"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">صورة الموديل (اختياري)</label>
+              <input id="adm-image" type="file" accept="image/*"
+                class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 file:ml-2 file:border-0 file:bg-[var(--secondary)] file:text-[var(--secondary-foreground)] file:rounded file:px-2 file:py-0.5 file:text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium mb-1">تفاصيل إضافية</label>
+            <textarea id="adm-desc" rows="2" placeholder="وصف سريع للقَصّة، التلبيس، أو التطريز..."
+              class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+            حفظ وإضافة الموديل للكتالوج
+          </button>
+        </form>
+
+        <div id="admin-tab-bulk" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-xs font-bold">استيراد سريع من Excel / CSV</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              تقدر تجهز شيت فيه كل الكولكشن بالأعمدة دي (كل سطر موديل):<br/>
+              <code class="text-[var(--code-foreground)]" dir="ltr">SKU,NameAR,NameEN,Category,PriceEGP,Colors,Sizes,Fabric,Description</code>
+            </p>
+            <textarea id="bulk-csv-input" rows="4" dir="ltr" placeholder="FL-201,عباية كريب أسود,Black Crepe Abaya,عبايات,1150,أسود|كحلي,M|L|XL,كريب سعودي,قصة واسعة وشيك"
+              class="w-full text-xs font-mono bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5"></textarea>
+            <button id="import-csv-btn" type="button"
+              class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+              استيراد الموديلات الآن
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="export-json-btn" type="button"
+              class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">
+              تصدير الكتالوج (JSON)
+            </button>
+            <button id="reset-catalog-btn" type="button"
+              class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-[var(--error)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">
+              استرجاع الكولكشن الافتراضي
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-tab-settings" class="hidden space-y-4">
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold">رقم الواتساب لاستقبال الطلبات (بكود الدولة)</label>
+            <input id="set-wa-number" type="text" dir="ltr"
+              class="w-full text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2" />
+            <p class="text-xs text-[var(--muted-foreground)]">مثال لمصر: 20111020834</p>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold">أسعار التحويل مقابل الجنيه المصري (1 وحدة = كام جنيه مصري)</h3>
+            <div id="rates-editor" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <button id="save-settings-btn" type="button"
+            class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+            حفظ الإعدادات
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-xl"></div>
+  <canvas id="receipt-canvas" class="hidden"></canvas>
+
+  <script>
+    const COLOR_MAP = {
+      'أسود': '#1a1a1d',
+      'بيج': '#d6c3a5',
+      'كافيه': '#8b6b52',
+      'جملي': '#b68553',
+      'نبيتي': '#6d1d2d',
+      'زيتوني': '#4b5842',
+      'كحلي': '#1d2d44',
+      'رمادي': '#6b7280',
+      'أوف وايت': '#f3efe6',
+      'أبيض': '#fafafa',
+      'أزرق جينز': '#4a6b8a',
+      'موف غامق': '#4c2c4a',
+      'بني شوكولاتة': '#462c22',
+      'تايجر': '#9a6532',
+      'ذهبي': '#b89446'
+    };
+
+    const DEFAULT_RATES = {
+      EGP: { symbol: 'ج.م', name: 'جنيه مصري', toEGP: 1 },
+      SAR: { symbol: 'ر.س', name: 'ريال سعودي', toEGP: 13.3 },
+      AED: { symbol: 'د.إ', name: 'درهم إماراتي', toEGP: 13.6 },
+      USD: { symbol: '$', name: 'دولار أمريكي', toEGP: 50.0 },
+      EUR: { symbol: '€', name: 'يورو', toEGP: 54.0 },
+      GBP: { symbol: '£', name: 'جنيه إسترليني', toEGP: 63.5 },
+      KWD: { symbol: 'د.ك', name: 'دينار كويتي', toEGP: 162.0 }
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'fl-101', sku: 'FL-101', category: 'شتوي',
+        nameAr: 'كوت شتوي بجيوب وحزام منفصل',
+        nameEn: 'Hooded Coat with Pockets & Detachable Belt',
+        priceEGP: 950,
+        colors: ['بيج', 'أسود', 'كافيه', 'زيتوني'],
+        sizes: ['M', 'L', 'XL', '2XL'],
+        fabric: 'جوخ شتوي ناعم مبطن',
+        desc: 'كوت شتوي أنيق بغطاء رأس وجيوب عملية مع حزام قابل للفك لتلبيس مريح وشيك.',
+        silhouette: 'coat', image: ''
+      },
+      {
+        id: 'fl-102', sku: 'FL-102', category: 'قفاطين',
+        nameAr: 'قفطان قطيفة فاخر بريش وترتر',
+        nameEn: 'Luxury Velvet Feather & Sequin Kaftan',
+        priceEGP: 1499,
+        colors: ['أسود', 'نبيتي', 'كحلي', 'زيتوني'],
+        sizes: ['Free Size'],
+        sizeNote: 'يلبس من 55 إلى 95 كجم',
+        fabric: 'قطيفة هولندي فاخرة بتفاصيل ريش وترتر',
+        desc: 'قفطان سواريه ومناسبات فخم بلمسة ريش ناعمة وتطريز ترتر راقي.',
+        silhouette: 'kaftan', image: ''
+      },
+      {
+        id: 'fl-103', sku: 'FL-103', category: 'فساتين',
+        nameAr: 'فستان شيميز كتان بأزرار أمامية',
+        nameEn: 'Button-Front Linen Shirt Dress',
+        priceEGP: 1200,
+        colors: ['أوف وايت', 'بيج', 'زيتوني', 'أسود'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        fabric: 'كتان طبيعي معالج ضد الانكماش',
+        desc: 'فستان كتان عملي بأزرار أمامية كاملة وقَصّة واسعة مناسبة للخروجات اليومية.',
+        silhouette: 'dress', image: ''
+      },
+      {
+        id: 'fl-104', sku: 'FL-104', category: 'عبايات',
+        nameAr: 'إسدال قطيفة مضلعة بكابيشو',
+        nameEn: 'Ribbed Velvet Hooded Isdal',
+        priceEGP: 699,
+        colors: ['أسود', 'بني شوكولاتة', 'نبيتي', 'رمادي'],
+        sizes: ['Free Size'],
+        sizeNote: 'مقاس موحد واسع ومريح',
+        fabric: 'قطيفة مضلعة دافئة وناعمة',
+        desc: 'إسدال شتوي عملي جدًا للخروج السريع والصلاة بتقفيل ممتاز وخامة دافئة.',
+        silhouette: 'abaya', image: ''
+      },
+      {
+        id: 'fl-105', sku: 'FL-105', category: 'شتوي',
+        nameAr: 'ماكسي كوت قطيفة مضلعة',
+        nameEn: 'Ribbed Velvet Maxi Coat',
+        priceEGP: 750,
+        colors: ['كافيه', 'أسود', 'رمادي', 'نبيتي'],
+        sizes: ['M', 'L', 'XL', '2XL'],
+        fabric: 'قطيفة مضلعة تقيلة',
+        desc: 'كوت طويل ماكسي بقَصّة انسيابية يناسب الكاجوال والخروجات الشتوية.',
+        silhouette: 'coat', image: ''
+      },
+      {
+        id: 'fl-106', sku: 'FL-106', category: 'أطقم',
+        nameAr: 'طقم جينز كاجوال قطعتين (قميص + بنطلون واسع)',
+        nameEn: 'Casual Denim Suit - 2-Piece Set',
+        priceEGP: 1100,
+        colors: ['أزرق جينز', 'أسود', 'رمادي'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        fabric: 'جينز قطن خفيف ومريح',
+        desc: 'طقم قطعتين مكون من قميص بأكمام طويلة وبنطلون وايد ليج عملي وأنيق.',
+        silhouette: 'suit', image: ''
+      },
+      {
+        id: 'fl-107', sku: 'FL-107', category: 'كارديجان',
+        nameAr: 'كارديجان شيفون أسود بترتر',
+        nameEn: 'Black Chiffon Cardigan – Free Size with Sequins',
+        priceEGP: 1500,
+        colors: ['أسود', 'كحلي'],
+        sizes: ['Free Size'],
+        sizeNote: 'مقاس موحد أنيق',
+        fabric: 'شيفون مستورد بتطريز ترتر',
+        desc: 'من الأكثر مبيعًا في فلانه — كارديجان شيفون فاخر يضيف لمسة شياكة لأي إطلالة.',
+        silhouette: 'cardigan', image: ''
+      },
+      {
+        id: 'fl-108', sku: 'FL-108', category: 'فساتين',
+        nameAr: 'فستان ستان بحجاب مدمج',
+        nameEn: 'Integrated Hijab Satin Dress – Modest Design',
+        priceEGP: 1100,
+        colors: ['بني شوكولاتة', 'أسود', 'زيتوني', 'موف غامق'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        fabric: 'ستان أرماني ناعم غير شفاف',
+        desc: 'تصميم محتشم وعملي بحجاب مدمج من نفس خامة الفستان لإطلالة متناسقة في ثواني.',
+        silhouette: 'dress', image: ''
+      },
+      {
+        id: 'fl-109', sku: 'FL-109', category: 'كارديجان',
+        nameAr: 'كارديجان ستان أرماني بليسيه بطبعة ليزر ذهبي',
+        nameEn: 'Pleated Armani Satin Cardigan – Gold Laser Print',
+        priceEGP: 1499,
+        colors: ['أسود', 'ذهبي', 'نبيتي', 'كحلي'],
+        sizes: ['Free Size'],
+        sizeNote: 'يلبس حتى 95 كجم',
+        fabric: 'ستان أرماني بليسيه',
+        desc: 'كارديجان بليسيه بتفاصيل ليزر ذهبي فخمة للمناسبات والسهرات المحتشمة.',
+        silhouette: 'cardigan', image: ''
+      },
+      {
+        id: 'fl-110', sku: 'FL-110', category: 'فساتين',
+        nameAr: 'فستان كتان بحزام',
+        nameEn: 'Linen Belted Dress',
+        priceEGP: 950,
+        colors: ['بيج', 'أوف وايت', 'جملي', 'أسود'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        fabric: 'كتان ناعم',
+        desc: 'فستان كتان مريح بحزام وسط يبرز الأناقة البسيطة للاستخدام اليومي.',
+        silhouette: 'dress', image: ''
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      products: 'fulana_catalog_products_v1',
+      cart: 'fulana_catalog_cart_v1',
+      settings: 'fulana_catalog_settings_v1'
+    };
+
+    let products = loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+    let cart = loadJSON(STORAGE_KEYS.cart, []);
+    let settings = loadJSON(STORAGE_KEYS.settings, {
+      whatsapp: '20111020834',
+      rates: DEFAULT_RATES
+    });
+
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let sortBy = 'featured';
+    let selectedCurrency = 'EGP';
+    let cardSelectedColors = {};
+
+    let modalProduct = null;
+    let modalColor = '';
+    let modalSize = '';
+    let modalQty = 1;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+      } catch {
+        showToast('تعذر حفظ البيانات محليًا (المساحة ممتلئة)');
+      }
+    }
+
+    function formatEGP(amount) {
+      return Math.round(amount).toLocaleString('en-US') + ' ج.م';
+    }
+
+    function formatAltCurrency(amountEGP, currCode) {
+      if (currCode === 'EGP' || !settings.rates[currCode]) return '';
+      const rate = settings.rates[currCode];
+      const converted = amountEGP / rate.toEGP;
+      const formatted = converted >= 100
+        ? Math.round(converted).toLocaleString('en-US')
+        : converted.toFixed(1);
+      return `≈ ${formatted} ${rate.symbol}`;
+    }
+
+    function getColorHex(name) {
+      return COLOR_MAP[name.trim()] || '#6b5b53';
+    }
+
+    function isLightHex(hex) {
+      const c = hex.replace('#', '');
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 > 180;
+    }
+
+    function getGarmentSVG(silhouette, strokeColor) {
+      const s = strokeColor || 'rgba(255,255,255,0.85)';
+      switch (silhouette) {
+        case 'coat':
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M42 22 L60 32 L78 22 L95 36 L104 95 L90 98 L85 56 L86 134 L34 134 L35 56 L30 98 L16 95 L25 36 Z"/>
+            <path d="M60 32 V134 M36 74 H84 M44 92 H52 M68 92 H76"/>
+          </svg>`;
+        case 'kaftan':
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M45 20 Q60 32 75 20 L105 40 L98 92 L84 88 L88 136 L32 136 L36 88 L22 92 L15 40 Z"/>
+            <path d="M60 28 V62 M50 42 H70 M44 128 H76" stroke-dasharray="3 3"/>
+          </svg>`;
+        case 'cardigan':
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 20 L55 34 V134 H32 L34 56 L26 102 L14 98 L24 34 Z"/>
+            <path d="M76 20 L65 34 V134 H88 L86 56 L94 102 L106 98 L96 34 Z"/>
+          </svg>`;
+        case 'suit':
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 18 L60 28 L76 18 L94 32 L102 74 L90 76 L84 48 L84 82 H36 L36 48 L30 76 L18 74 L26 32 Z"/>
+            <path d="M38 86 H82 L88 138 H66 L60 104 L54 138 H32 Z"/>
+          </svg>`;
+        case 'abaya':
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M46 18 Q60 28 74 18 L98 38 L104 94 L90 96 L84 58 L92 136 H28 L36 58 L30 96 L16 94 L22 38 Z"/>
+            <path d="M48 18 Q60 6 72 18"/>
+          </svg>`;
+        default:
+          return `<svg viewBox="0 0 120 150" class="w-24 h-32 opacity-90" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 20 Q60 30 76 20 L92 34 L100 84 L88 86 L82 54 L78 72 L94 136 H26 L42 72 L38 54 L32 86 L20 84 L28 34 Z"/>
+            <path d="M42 72 H78"/>
+          </svg>`;
+      }
+    }
+
+    function renderCategories() {
+      const cats = ['الكل', ...new Set(products.map(p => p.category))];
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderCatalog() {
+      const q = searchQuery.trim().toLowerCase();
+      let filtered = products.filter(p => {
+        if (activeCategory !== 'الكل' && p.category !== activeCategory) return false;
+        if (!q) return true;
+        const hay = `${p.sku} ${p.nameAr} ${p.nameEn} ${p.category} ${p.fabric} ${p.colors.join(' ')} ${p.desc}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (sortBy === 'price-asc') filtered.sort((a, b) => a.priceEGP - b.priceEGP);
+      if (sortBy === 'price-desc') filtered.sort((a, b) => b.priceEGP - a.priceEGP);
+
+      document.getElementById('results-count').textContent = `عرض ${filtered.length} من ${products.length} موديل`;
+
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const chosenColor = cardSelectedColors[p.id] || p.colors[0];
+        const hex = getColorHex(chosenColor);
+        const light = isLightHex(hex);
+        const textTone = light ? '#1a1a1d' : '#f8f8f8';
+        const altPrice = formatAltCurrency(p.priceEGP, selectedCurrency);
+
+        const visualContent = p.image
+          ? `<img src="${p.image}" alt="${p.nameAr}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full garment-sheen flex flex-col items-center justify-center p-3 transition-colors duration-300" style="background-color:${hex}; color:${textTone}">
+               ${getGarmentSVG(p.silhouette, light ? 'rgba(26,26,29,0.75)' : 'rgba(255,255,255,0.85)')}
+               <span class="mt-2 text-xs font-semibold opacity-85">${chosenColor}</span>
+             </div>`;
+
+        const swatches = p.colors.slice(0, 5).map(c => {
+          const cHex = getColorHex(c);
+          const active = c === chosenColor;
+          return `<button type="button" data-swatch-pid="${p.id}" data-swatch-color="${c}" title="${c}"
+            class="w-4 h-4 rounded-full border border-black/20 transition cursor-pointer ${active ? 'swatch-ring scale-110' : 'opacity-85 hover:opacity-100'}"
+            style="background-color:${cHex}"></button>`;
+        }).join('');
+
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col hover:shadow-md transition group">
+            <div class="relative aspect-[4/5] overflow-hidden cursor-pointer" data-open-pid="${p.id}">
+              ${visualContent}
+              <span class="absolute top-2.5 right-2.5 text-xs font-mono px-2 py-0.5 rounded-md bg-black/60 text-white backdrop-blur-sm">${p.sku}</span>
+              <span class="absolute top-2.5 left-2.5 text-xs px-2 py-0.5 rounded-md bg-[var(--card)]/90 text-[var(--foreground)] font-semibold">${p.category}</span>
+            </div>
+
+            <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <h3 class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 cursor-pointer" data-open-pid="${p.id}">${p.nameAr}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] truncate">${p.fabric}</p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">${swatches}</div>
+                  <span class="text-xs text-[var(--muted-foreground)] truncate">${p.sizes.length === 1 ? p.sizes[0] : p.sizes.length + ' مقاسات'}</span>
+                </div>
+
+                <div class="pt-2 border-t border-[var(--border)] flex items-end justify-between gap-1.5">
+                  <div>
+                    <div class="text-sm font-bold tabular-nums">${formatEGP(p.priceEGP)}</div>
+                    ${altPrice ? `<div class="text-xs text-[var(--muted-foreground)] tabular-nums">${altPrice}</div>` : ''}
+                  </div>
+                  <button type="button" data-open-pid="${p.id}"
+                    class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition cursor-pointer shrink-0">
+                    اختيار
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-swatch-pid]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          cardSelectedColors[btn.dataset.swatchPid] = btn.dataset.swatchColor;
+          renderCatalog();
+        });
+      });
+
+      grid.querySelectorAll('[data-open-pid]').forEach(el => {
+        el.addEventListener('click', () => openProductModal(el.dataset.openPid));
+      });
+    }
+
+    function openProductModal(pid) {
+      const p = products.find(item => item.id === pid);
+      if (!p) return;
+      modalProduct = p;
+      modalColor = cardSelectedColors[p.id] || p.colors[0];
+      modalSize = p.sizes[0];
+      modalQty = 1;
+      renderProductModal();
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function renderProductModal() {
+      const p = modalProduct;
+      if (!p) return;
+
+      document.getElementById('modal-sku').textContent = `كود الموديل: ${p.sku}`;
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title-ar').textContent = p.nameAr;
+      document.getElementById('modal-title-en').textContent = p.nameEn || '';
+      document.getElementById('modal-price-egp').textContent = formatEGP(p.priceEGP);
+      const alt = formatAltCurrency(p.priceEGP, selectedCurrency);
+      const altEl = document.getElementById('modal-price-alt');
+      if (alt) {
+        altEl.textContent = `${alt} (يُحسب بالجنيه المصري)`;
+        altEl.classList.remove('hidden');
+      } else {
+        altEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-fabric').textContent = p.fabric || 'خامة ممتازة';
+      document.getElementById('modal-desc').textContent = p.desc || '';
+      document.getElementById('modal-selected-color-label').textContent = modalColor;
+      document.getElementById('modal-size-note').textContent = p.sizeNote || '';
+      document.getElementById('modal-qty-val').textContent = modalQty;
+
+      const preview = document.getElementById('modal-preview');
+      const hex = getColorHex(modalColor);
+      const light = isLightHex(hex);
+      if (p.image) {
+        preview.style.backgroundColor = '';
+        preview.innerHTML = `<img src="${p.image}" alt="${p.nameAr}" class="absolute inset-0 w-full h-full object-cover" />
+          <span class="relative z-10 self-start text-xs px-2.5 py-1 rounded-lg bg-black/60 text-white">${modalColor}</span>`;
+      } else {
+        preview.style.backgroundColor = hex;
+        preview.innerHTML = `
+          <div class="absolute inset-0 garment-sheen pointer-events-none"></div>
+          <span class="relative z-10 self-start text-xs px-2.5 py-1 rounded-lg ${light ? 'bg-black/10 text-black' : 'bg-white/15 text-white'} font-semibold">${modalColor}</span>
+          <div class="relative z-10 flex-1 flex items-center justify-center">
+            ${getGarmentSVG(p.silhouette, light ? 'rgba(26,26,29,0.75)' : 'rgba(255,255,255,0.88)')}
+          </div>
+          <span class="relative z-10 self-end text-xs ${light ? 'text-black/70' : 'text-white/75'} font-mono">${p.sku}</span>
+        `;
+      }
+
+      const colorsEl = document.getElementById('modal-colors');
+      colorsEl.innerHTML = p.colors.map(c => {
+        const cHex = getColorHex(c);
+        const active = c === modalColor;
+        return `<button type="button" data-mcolor="${c}"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition cursor-pointer ${
+            active ? 'border-[var(--primary)] bg-[var(--background)] font-bold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'
+          }">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0" style="background-color:${cHex}"></span>
+          <span>${c}</span>
+        </button>`;
+      }).join('');
+      colorsEl.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          modalColor = b.dataset.mcolor;
+          renderProductModal();
+        });
+      });
+
+      const sizesEl = document.getElementById('modal-sizes');
+      sizesEl.innerHTML = p.sizes.map(s => {
+        const active = s === modalSize;
+        return `<button type="button" data-msize="${s}"
+          class="px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+          }">${s}</button>`;
+      }).join('');
+      sizesEl.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          modalSize = b.dataset.msize;
+          renderProductModal();
+        });
+      });
+    }
+
+    function addModalItemToCart() {
+      if (!modalProduct) return;
+      const key = `${modalProduct.id}__${modalColor}__${modalSize}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += modalQty;
+      } else {
+        cart.push({
+          key,
+          productId: modalProduct.id,
+          sku: modalProduct.sku,
+          nameAr: modalProduct.nameAr,
+          color: modalColor,
+          size: modalSize,
+          priceEGP: modalProduct.priceEGP,
+          qty: modalQty
+        });
+      }
+      saveState();
+      updateCartUI();
+      document.getElementById('product-modal').classList.add('hidden');
+      showToast(`تمت إضافة "${modalProduct.nameAr}" للطلب`);
+    }
+
+    function getCartSummary() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotalEGP = cart.reduce((sum, i) => sum + i.priceEGP * i.qty, 0);
+      const discountEligible = totalQty >= 3;
+      const discountEGP = discountEligible ? Math.round(subtotalEGP * 0.10) : 0;
+      const finalEGP = subtotalEGP - discountEGP;
+      return { totalQty, subtotalEGP, discountEligible, discountEGP, finalEGP };
+    }
+
+    function updateCartUI() {
+      const { totalQty, subtotalEGP, discountEligible, discountEGP, finalEGP } = getCartSummary();
+
+      document.getElementById('cart-badge').textContent = totalQty;
+      const floatingBar = document.getElementById('floating-cart-bar');
+      if (totalQty > 0) {
+        floatingBar.classList.remove('hidden');
+        document.getElementById('floating-count').textContent = `${totalQty} ${totalQty === 1 ? 'قطعة' : 'قطع'}`;
+        document.getElementById('floating-total').textContent = formatEGP(finalEGP);
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+
+      const banner = document.getElementById('discount-banner');
+      if (totalQty === 0) {
+        banner.innerHTML = `أضيفي <strong>3 قطع أو أكتر</strong> واحصلي على <strong>خصم 10% تلقائي</strong> على الطلب بالكامل.`;
+      } else if (!discountEligible) {
+        const rem = 3 - totalQty;
+        banner.innerHTML = `باقي <strong>${rem} ${rem === 1 ? 'قطعة' : 'قطع'}</strong> فقط وتحصلي على <strong>خصم 10% تلقائي</strong>!`;
+      } else {
+        banner.innerHTML = `<span class="text-[var(--success)] font-bold">مبروك! تم تفعيل خصم 10% تلقائي (وفرتي ${formatEGP(discountEGP)})</span>`;
+      }
+
+      const list = document.getElementById('cart-items-list');
+      const empty = document.getElementById('cart-empty');
+      const form = document.getElementById('customer-form');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      form.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      list.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-start justify-between gap-2.5">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${item.sku}</span>
+              <h4 class="text-xs font-bold truncate">${item.nameAr}</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full border border-black/20" style="background-color:${getColorHex(item.color)}"></span>
+                ${item.color}
+              </span>
+              <span>•</span>
+              <span>المقاس: <strong class="text-[var(--foreground)]">${item.size}</strong></span>
+            </div>
+            <div class="text-xs font-bold tabular-nums">${formatEGP(item.priceEGP * item.qty)}</div>
+          </div>
+
+          <div class="flex flex-col items-end gap-2 shrink-0">
+            <button type="button" data-remove-key="${item.key}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">حذف</button>
+            <div class="flex items-center border border-[var(--border)] rounded-lg bg-[var(--card)]">
+              <button type="button" data-dec-key="${item.key}" class="px-2 py-0.5 text-xs font-bold cursor-pointer">−</button>
+              <span class="px-2 py-0.5 text-xs font-bold tabular-nums">${item.qty}</span>
+              <button type="button" data-inc-key="${item.key}" class="px-2 py-0.5 text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-remove-key]').forEach(b => b.addEventListener('click', () => {
+        cart = cart.filter(i => i.key !== b.dataset.removeKey);
+        saveState(); updateCartUI();
+      }));
+      list.querySelectorAll('[data-inc-key]').forEach(b => b.addEventListener('click', () => {
+        const it = cart.find(i => i.key === b.dataset.incKey);
+        if (it) { it.qty++; saveState(); updateCartUI(); }
+      }));
+      list.querySelectorAll('[data-dec-key]').forEach(b => b.addEventListener('click', () => {
+        const it = cart.find(i => i.key === b.dataset.decKey);
+        if (it) {
+          it.qty--;
+          if (it.qty <= 0) cart = cart.filter(i => i.key !== b.dataset.decKey);
+          saveState(); updateCartUI();
+        }
+      }));
+
+      document.getElementById('sum-qty').textContent = totalQty;
+      document.getElementById('sum-subtotal').textContent = formatEGP(subtotalEGP);
+      const discRow = document.getElementById('sum-discount-row');
+      if (discountEligible) {
+        discRow.classList.remove('hidden');
+        document.getElementById('sum-discount').textContent = `- ${formatEGP(discountEGP)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('sum-total-egp').textContent = formatEGP(finalEGP);
+
+      const altRow = document.getElementById('sum-total-alt-row');
+      if (selectedCurrency !== 'EGP') {
+        altRow.classList.remove('hidden');
+        document.getElementById('sum-alt-code').textContent = selectedCurrency;
+        document.getElementById('sum-total-alt').textContent = formatAltCurrency(finalEGP, selectedCurrency);
+      } else {
+        altRow.classList.add('hidden');
+      }
+    }
+
+    function generateOrderId() {
+      return 'FL-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function buildReceiptText(orderId) {
+      const { totalQty, subtotalEGP, discountEligible, discountEGP, finalEGP } = getCartSummary();
+      const name = document.getElementById('cust-name').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const payment = document.getElementById('cust-payment').value;
+      const notes = document.getElementById('cust-notes').value.trim();
+      const dateStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+
+      const lines = [
+        `✨ *طلب جديد من كتالوج فلانه (Fulana)* ✨`,
+        `رقم الطلب: #${orderId} | التاريخ: ${dateStr}`,
+        `━━━━━━━━━━━━━━━━━━`
+      ];
+
+      cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}) *${item.nameAr}* (${item.sku})`);
+        lines.push(`   • اللون: ${item.color} | المقاس: ${item.size} | الكمية: ${item.qty}`);
+        lines.push(`   • السعر: ${formatEGP(item.priceEGP * item.qty)}`);
+      });
+
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      lines.push(`إجمالي القطع: ${totalQty}`);
+      lines.push(`المجموع الفرعي: ${formatEGP(subtotalEGP)}`);
+      if (discountEligible) {
+        lines.push(`خصم 10% (3 قطع أو أكتر): - ${formatEGP(discountEGP)}`);
+      }
+      lines.push(`💰 *الإجمالي المطلوب: ${formatEGP(finalEGP)}*`);
+      if (selectedCurrency !== 'EGP') {
+        lines.push(`(معروض للعميل بـ ${selectedCurrency}: ${formatAltCurrency(finalEGP, selectedCurrency)} — التحويل والحساب بالمصري)`);
+      }
+
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      if (name) lines.push(`👤 الاسم: ${name}`);
+      if (city) lines.push(`📍 العنوان: ${city}`);
+      lines.push(`💳 طريقة الدفع: ${payment}`);
+      if (notes) lines.push(`📝 ملاحظات: ${notes}`);
+
+      return lines.join('\n');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+      const orderId = generateOrderId();
+      const text = buildReceiptText(orderId);
+      const waNum = (settings.whatsapp || '20111020834').replace(/[^0-9]/g, '');
+      const url = `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('تم تجهيز الريسيت وفتح واتساب!');
+    }
+
+    function downloadReceiptPNG() {
+      if (cart.length === 0) return;
+      const orderId = generateOrderId();
+      const { totalQty, subtotalEGP, discountEligible, discountEGP, finalEGP } = getCartSummary();
+      const name = document.getElementById('cust-name').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const payment = document.getElementById('cust-payment').value;
+
+      const width = 680;
+      const height = 340 + cart.length * 76 + (name || city ? 70 : 0);
+      const canvas = document.getElementById('receipt-canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#fcfbf8';
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = '#e5dfd5';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+
+      ctx.fillStyle = '#1f1d1a';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 28px Cairo, system-ui, sans-serif';
+      ctx.fillText('FULANA • فلانه', width / 2, 62);
+      ctx.font = '14px Cairo, system-ui, sans-serif';
+      ctx.fillStyle = '#6b655d';
+      ctx.fillText(`إيصال اختيار منتجات — طلب #${orderId} — ${new Date().toLocaleDateString('ar-EG')}`, width / 2, 88);
+
+      ctx.strokeStyle = '#d8d0c5';
+      ctx.beginPath(); ctx.moveTo(40, 108); ctx.lineTo(width - 40, 108); ctx.stroke();
+
+      let y = 142;
+      cart.forEach((item, idx) => {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1f1d1a';
+        ctx.font = 'bold 16px Cairo, system-ui, sans-serif';
+        ctx.fillText(`${idx + 1}. ${item.nameAr} (${item.sku})`, width - 44, y);
+
+        ctx.fillStyle = '#6b655d';
+        ctx.font = '14px Cairo, system-ui, sans-serif';
+        ctx.fillText(`اللون: ${item.color}  |  المقاس: ${item.size}  |  الكمية: ${item.qty}`, width - 44, y + 24);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1f1d1a';
+        ctx.font = 'bold 16px Cairo, system-ui, sans-serif';
+        ctx.fillText(formatEGP(item.priceEGP * item.qty), 44, y + 10);
+
+        ctx.strokeStyle = '#efeae2';
+        ctx.beginPath(); ctx.moveTo(40, y + 42); ctx.lineTo(width - 40, y + 42); ctx.stroke();
+        y += 72;
+      });
+
+      y += 12;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#555';
+      ctx.font = '15px Cairo, system-ui, sans-serif';
+      ctx.fillText(`المجموع الفرعي (${totalQty} قطعة)`, width - 44, y);
+      ctx.textAlign = 'left';
+      ctx.fillText(formatEGP(subtotalEGP), 44, y);
+
+      if (discountEligible) {
+        y += 28;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#15803d';
+        ctx.fillText('خصم 10% (3 قطع أو أكتر)', width - 44, y);
+        ctx.textAlign = 'left';
+        ctx.fillText(`- ${formatEGP(discountEGP)}`, 44, y);
+      }
+
+      y += 38;
+      ctx.fillStyle = '#1f1d1a';
+      ctx.font = 'bold 20px Cairo, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('الإجمالي بالجنيه المصري', width - 44, y);
+      ctx.textAlign = 'left';
+      ctx.fillText(formatEGP(finalEGP), 44, y);
+
+      y += 36;
+      ctx.fillStyle = '#6b655d';
+      ctx.font = '13px Cairo, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      if (name || city) {
+        ctx.fillText(`العميل: ${name || '—'}  |  العنوان: ${city || '—'}`, width - 44, y);
+        y += 22;
+      }
+      ctx.fillText(`طريقة الدفع: ${payment}`, width - 44, y);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8a8278';
+      ctx.fillText('www.fulanaeg.com  •  WhatsApp: 01111020834', width / 2, height - 28);
+
+      const link = document.createElement('a');
+      link.download = `Fulana-Receipt-${orderId}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('تم تحميل صورة الريسيت بنجاح!');
+    }
+
+    function openAdminModal() {
+      document.getElementById('set-wa-number').value = settings.whatsapp;
+      renderRatesEditor();
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function renderRatesEditor() {
+      const container = document.getElementById('rates-editor');
+      container.innerHTML = Object.entries(settings.rates)
+        .filter(([code]) => code !== 'EGP')
+        .map(([code, info]) => `
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <label class="block text-xs font-semibold mb-1">1 ${code} (${info.symbol})</label>
+            <input type="number" step="0.1" min="0.1" data-rate-code="${code}" value="${info.toEGP}"
+              class="w-full text-xs font-mono bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </div>
+        `).join('');
+    }
+
+    function updateAdminConvertedPreview() {
+      const price = parseFloat(document.getElementById('adm-price').value);
+      const curr = document.getElementById('adm-price-curr').value;
+      const el = document.getElementById('adm-converted-preview');
+      if (!price || curr === 'EGP') {
+        el.classList.add('hidden');
+        return;
+      }
+      const rate = settings.rates[curr]?.toEGP || 1;
+      const egp = Math.round(price * rate);
+      el.textContent = `سيتم تحويل السعر تلقائيًا للعميل إلى: ${formatEGP(egp)} (بسعر صرف 1 ${curr} = ${rate} ج.م)`;
+      el.classList.remove('hidden');
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 540;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement('canvas');
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    document.getElementById('currency-select').addEventListener('change', (e) => {
+      selectedCurrency = e.target.value;
+      const note = document.getElementById('currency-note-banner');
+      if (selectedCurrency !== 'EGP') {
+        document.getElementById('currency-note-code').textContent = selectedCurrency;
+        note.classList.remove('hidden');
+      } else {
+        note.classList.add('hidden');
+      }
+      renderCatalog();
+      updateCartUI();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      activeCategory = 'الكل';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderCategories();
+      renderCatalog();
+    });
+
+    document.getElementById('close-product-modal').addEventListener('click', () => {
+      document.getElementById('product-modal').classList.add('hidden');
+    });
+    document.getElementById('product-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'product-modal') e.target.classList.add('hidden');
+    });
+    document.getElementById('modal-qty-minus').addEventListener('click', () => {
+      if (modalQty > 1) { modalQty--; document.getElementById('modal-qty-val').textContent = modalQty; }
+    });
+    document.getElementById('modal-qty-plus').addEventListener('click', () => {
+      modalQty++; document.getElementById('modal-qty-val').textContent = modalQty;
+    });
+    document.getElementById('modal-add-btn').addEventListener('click', addModalItemToCart);
+
+    document.getElementById('open-cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    });
+    document.getElementById('floating-cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    });
+    document.getElementById('close-cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    });
+    document.getElementById('cart-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'cart-drawer') e.target.classList.add('hidden');
+    });
+    document.getElementById('send-whatsapp-btn').addEventListener('click', sendWhatsAppOrder);
+    document.getElementById('download-receipt-png-btn').addEventListener('click', downloadReceiptPNG);
+    document.getElementById('copy-receipt-btn').addEventListener('click', async () => {
+      const text = buildReceiptText(generateOrderId());
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('تم نسخ نص الريسيت! تقدر تلصقه في واتساب');
+      } catch {
+        showToast('تعذر النسخ التلقائي');
+      }
+    });
+
+    document.getElementById('open-admin-btn').addEventListener('click', openAdminModal);
+    document.getElementById('close-admin-btn').addEventListener('click', () => {
+      document.getElementById('admin-modal').classList.add('hidden');
+    });
+    document.getElementById('admin-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'admin-modal') e.target.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.adminTab;
+        document.querySelectorAll('.admin-tab').forEach(t => {
+          t.classList.remove('border-[var(--primary)]', 'text-[var(--foreground)]');
+          t.classList.add('border-transparent', 'text-[var(--muted-foreground)]');
+        });
+        tab.classList.add('border-[var(--primary)]', 'text-[var(--foreground)]');
+        tab.classList.remove('border-transparent', 'text-[var(--muted-foreground)]');
+
+        document.getElementById('add-product-form').classList.toggle('hidden', target !== 'add');
+        document.getElementById('admin-tab-bulk').classList.toggle('hidden', target !== 'bulk');
+        document.getElementById('admin-tab-settings').classList.toggle('hidden', target !== 'settings');
+      });
+    });
+
+    document.getElementById('adm-price').addEventListener('input', updateAdminConvertedPreview);
+    document.getElementById('adm-price-curr').addEventListener('change', updateAdminConvertedPreview);
+
+    document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawPrice = parseFloat(document.getElementById('adm-price').value) || 0;
+      const curr = document.getElementById('adm-price-curr').value;
+      const priceEGP = Math.round(rawPrice * (settings.rates[curr]?.toEGP || 1));
+      const imgFile = document.getElementById('adm-image').files[0];
+      const imgData = await compressImage(imgFile);
+
+      const newProduct = {
+        id: 'fl-' + Date.now(),
+        sku: document.getElementById('adm-sku').value.trim() || ('FL-' + (products.length + 101)),
+        category: document.getElementById('adm-cat').value,
+        nameAr: document.getElementById('adm-name-ar').value.trim(),
+        nameEn: document.getElementById('adm-name-en').value.trim(),
+        priceEGP,
+        colors: document.getElementById('adm-colors').value.split(/[,،]/).map(s => s.trim()).filter(Boolean),
+        sizes: document.getElementById('adm-sizes').value.split(/[,،]/).map(s => s.trim()).filter(Boolean),
+        fabric: document.getElementById('adm-fabric').value.trim() || 'خامة ممتازة',
+        desc: document.getElementById('adm-desc').value.trim(),
+        silhouette: 'dress',
+        image: imgData
+      };
+
+      if (newProduct.colors.length === 0) newProduct.colors = ['أسود'];
+      if (newProduct.sizes.length === 0) newProduct.sizes = ['Free Size'];
+
+      products.unshift(newProduct);
+      saveState();
+      renderCategories();
+      renderCatalog();
+      e.target.reset();
+      document.getElementById('adm-converted-preview').classList.add('hidden');
+      document.getElementById('admin-modal').classList.add('hidden');
+      showToast(`تمت إضافة "${newProduct.nameAr}" للكتالوج!`);
+    });
+
+    document.getElementById('import-csv-btn').addEventListener('click', () => {
+      const raw = document.getElementById('bulk-csv-input').value.trim();
+      if (!raw) return;
+      const rows = raw.split('\n').map(r => r.trim()).filter(Boolean);
+      let added = 0;
+      rows.forEach((row, idx) => {
+        const cols = row.split(',').map(c => c.trim());
+        if (cols.length < 5) return;
+        const [sku, nameAr, nameEn, category, priceStr, colorsStr, sizesStr, fabric, desc] = cols;
+        const priceEGP = parseFloat(priceStr);
+        if (!nameAr || isNaN(priceEGP)) return;
+        products.unshift({
+          id: 'fl-csv-' + Date.now() + '-' + idx,
+          sku: sku || ('FL-' + (products.length + 101)),
+          nameAr,
+          nameEn: nameEn || '',
+          category: category || 'فساتين',
+          priceEGP: Math.round(priceEGP),
+          colors: colorsStr ? colorsStr.split('|').map(s => s.trim()).filter(Boolean) : ['أسود'],
+          sizes: sizesStr ? sizesStr.split('|').map(s => s.trim()).filter(Boolean) : ['Free Size'],
+          fabric: fabric || 'خامة ممتازة',
+          desc: desc || '',
+          silhouette: 'dress',
+          image: ''
+        });
+        added++;
+      });
+      if (added > 0) {
+        saveState();
+        renderCategories();
+        renderCatalog();
+        document.getElementById('bulk-csv-input').value = '';
+        document.getElementById('admin-modal').classList.add('hidden');
+        showToast(`تم استيراد ${added} موديل بنجاح!`);
+      } else {
+        showToast('تأكد من تنسيق السطور المفصولة بفاصلة');
+      }
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'fulana-catalog.json';
+      a.click();
+      showToast('تم تصدير ملف الكتالوج');
+    });
+
+    document.getElementById('reset-catalog-btn').addEventListener('click', () => {
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveState();
+      renderCategories();
+      renderCatalog();
+      showToast('تم استرجاع الكولكشن الافتراضي');
+    });
+
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+      const wa = document.getElementById('set-wa-number').value.trim().replace(/[^0-9]/g, '');
+      if (wa) settings.whatsapp = wa;
+      document.querySelectorAll('[data-rate-code]').forEach(inp => {
+        const val = parseFloat(inp.value);
+        if (val > 0 && settings.rates[inp.dataset.rateCode]) {
+          settings.rates[inp.dataset.rateCode].toEGP = val;
+        }
+      });
+      saveState();
+      renderCatalog();
+      updateCartUI();
+      document.getElementById('admin-modal').classList.add('hidden');
+      showToast('تم حفظ الإعدادات وأسعار الصرف');
+    });
+
+    renderCategories();
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
