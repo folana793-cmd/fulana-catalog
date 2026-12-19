@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fulana Admin — إدارة كتالوج الجملة</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --fl-header-bg: #193131;
+      --fl-nav-bg: #557070;
+      --fl-emerald: #173b32;
+      --fl-gold: #a08e4c;
+      --fl-gold-soft: #b49a72;
+      --fl-gold-light: #d9bf96;
+      --fl-bg: #f7f5f0;
+      --fl-card: #ffffff;
+      --fl-border: #e5e1d8;
+      --fl-text: #232323;
+      --fl-muted: #7a756e;
+    }
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--fl-bg);
+      color: var(--fl-text);
+    }
+    .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
+    .btn-fulana {
+      background-color: var(--fl-emerald);
+      color: #ffffff;
+      border: 1px solid var(--fl-gold-soft);
+    }
+    .btn-fulana:hover { opacity: 0.92; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Password Gate -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-[#193131]">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden border border-[#b49a72]/40">
+      <div class="bg-[#0f1e1e] px-6 py-5 text-center space-y-1">
+        <div class="font-editorial text-2xl font-bold tracking-widest text-[#d9bf96]">FULANA ADMIN</div>
+        <p class="text-xs text-[#f5efe6]/80">لوحة إدارة كتالوج الجملة</p>
+      </div>
+      <form id="login-form" class="p-6 space-y-4">
+        <div>
+          <label for="admin-pass" class="block text-xs font-bold text-[#193131] mb-1.5">كلمة المرور</label>
+          <input id="admin-pass" type="password" required placeholder="أدخل كلمة المرور"
+            class="w-full text-sm bg-[#f7f5f0] border border-[#e5e1d8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#193131]" />
+          <p id="login-error" class="hidden text-xs text-red-600 mt-1.5 font-medium">كلمة المرور غير صحيحة</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-fulana text-sm font-bold cursor-pointer">
+          دخول للوحة الإدارة
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-app" class="hidden flex-1 flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-[#193131] text-white sticky top-0 z-30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="font-editorial text-xl font-bold tracking-widest text-[#d9bf96]">FULANA</div>
+          <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-[#f5efe6]">إدارة الجملة</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./" target="_blank" rel="noopener"
+            class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            فتح لينك العميل ↗
+          </a>
+          <button id="logout-btn" type="button"
+            class="text-xs px-3 py-1.5 rounded-lg border border-white/25 hover:bg-white/10 text-white/90 cursor-pointer">
+            خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Action Bar -->
+    <div class="bg-[#557070] text-white">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs">
+          <span id="product-count-badge" class="px-2.5 py-1 rounded-full bg-[#193131] text-[#d9bf96] font-bold">0 موديل</span>
+          <span id="unsaved-indicator" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-100 font-semibold">يوجد تعديلات غير منشورة</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="open-add-btn" type="button" class="text-xs px-3.5 py-1.5 rounded-lg bg-white text-[#193131] font-bold hover:bg-[#f5efe6] cursor-pointer">
+            + إضافة موديل جديد
+          </button>
+          <button id="open-csv-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer">
+            استيراد CSV
+          </button>
+          <button id="publish-github-btn" type="button" class="text-xs px-3.5 py-1.5 rounded-lg bg-[#d9bf96] text-[#193131] font-extrabold hover:opacity-90 cursor-pointer">
+            نشر التعديلات للموقع
+          </button>
+          <button id="download-json-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-white/30 hover:bg-white/15 text-white cursor-pointer">
+            تحميل JSON
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-4">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="admin-search" type="search" placeholder="ابحث بالكود أو اسم الموديل أو القسم..."
+          class="flex-1 text-xs sm:text-sm bg-white border border-[#e5e1d8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#193131]" />
+        <select id="admin-cat-filter" class="text-xs bg-white border border-[#e5e1d8] rounded-xl px-3 py-2.5">
+          <option value="الكل">كل الأقسام</option>
+        </select>
+      </div>
+
+      <div id="admin-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="editor-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white border border-[#e5e1d8] w-full max-w-xl rounded-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-[#193131] text-white px-4 py-3 flex items-center justify-between">
+        <h2 id="editor-title" class="text-sm font-bold text-[#d9bf96]">إضافة موديل جديد</h2>
+        <button id="close-editor-btn" type="button" class="p-1 rounded hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+      <form id="product-form" class="p-4 space-y-3">
+        <input type="hidden" id="edit-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم الموديل (عربي) *</label>
+            <input id="f-nameAr" required type="text" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم الموديل (إنجليزي)</label>
+            <input id="f-nameEn" type="text" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">الكود (SKU) *</label>
+            <input id="f-sku" required type="text" placeholder="FL-115" class="w-full text-xs font-mono bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">القسم *</label>
+            <input id="f-category" required list="cat-suggestions" placeholder="شتوي / فساتين..."
+              class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+            <datalist id="cat-suggestions">
+              <option value="شتوي"></option>
+              <option value="قفاطين"></option>
+              <option value="عبايات"></option>
+              <option value="فساتين"></option>
+              <option value="كارديجان"></option>
+              <option value="أطقم"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">سعر الجملة (ج.م) *</label>
+            <input id="f-priceEGP" required type="number" min="1" step="any" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">الألوان (مفصولة بفاصلة)</label>
+            <input id="f-colors" type="text" placeholder="أسود, بيج, نبيتي" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">المقاسات (مفصولة بفاصلة)</label>
+            <input id="f-sizes" type="text" placeholder="S, M, L, XL أو Free Size" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">الخامة</label>
+            <input id="f-fabric" type="text" placeholder="كتان / قطيفة / شيفون..." class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ملاحظة المقاس (اختياري)</label>
+            <input id="f-sizeNote" type="text" placeholder="مثال: يلبس حتى 95 كجم" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">صورة الموديل (رفع من جهازك أو رابط صورة)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="f-image-file" type="file" accept="image/*" class="text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-2.5 py-1.5" />
+            <input id="f-image-url" type="url" dir="ltr" placeholder="https://..." class="text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">وصف وتفاصيل إضافية</label>
+          <textarea id="f-desc" rows="2" class="w-full text-xs bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2 resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-fulana text-sm font-bold cursor-pointer">
+          حفظ الموديل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CSV Import Modal -->
+  <div id="csv-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white border border-[#e5e1d8] w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-[#193131] text-white px-4 py-3 flex items-center justify-between">
+        <h2 class="text-sm font-bold text-[#d9bf96]">استيراد سريع من Excel / CSV</h2>
+        <button id="close-csv-btn" type="button" class="p-1 rounded hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-[#7a756e] leading-relaxed">
+          الصق السطور بالأعمدة التالية (كل سطر موديل):<br/>
+          <code class="text-[#193131] font-mono" dir="ltr">SKU,NameAR,NameEN,Category,PriceEGP,Colors(|),Sizes(|),Fabric,Description</code>
+        </p>
+        <textarea id="csv-text" rows="5" dir="ltr" placeholder="FL-201,عباية كريب أسود,Black Crepe Abaya,عبايات,850,أسود|كحلي,M|L|XL,كريب سعودي,قصة واسعة"
+          class="w-full text-xs font-mono bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg p-3"></textarea>
+        <button id="run-csv-btn" type="button" class="w-full py-2.5 rounded-xl btn-fulana text-sm font-bold cursor-pointer">
+          إضافة الموديلات للقائمة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish to GitHub Modal -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white border border-[#e5e1d8] w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-[#193131] text-white px-4 py-3 flex items-center justify-between">
+        <h2 class="text-sm font-bold text-[#d9bf96]">نشر التعديلات مباشرة للعملاء</h2>
+        <button id="close-publish-btn" type="button" class="p-1 rounded hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <p class="text-[#7a756e] leading-relaxed">
+          للنشر المباشر على الموقع من هنا، أدخل GitHub Token (يُحفظ على جهازك فقط)، أو اضغط <strong>تحميل JSON</strong> وابعتهولي في المحادثة أرفعهولك فورًا.
+        </p>
+        <div>
+          <label class="block font-bold mb-1">GitHub Personal Access Token</label>
+          <input id="gh-token-input" type="password" dir="ltr" placeholder="ghp_..."
+            class="w-full font-mono bg-[#f7f5f0] border border-[#e5e1d8] rounded-lg px-3 py-2" />
+        </div>
+        <button id="confirm-publish-btn" type="button" class="w-full py-2.5 rounded-xl btn-fulana text-sm font-bold cursor-pointer">
+          نشر الآن على الموقع
+        </button>
+        <p id="publish-status" class="text-center font-semibold hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#193131] text-[#f5efe6] text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    const ADMIN_PASS = 'fulana2026';
+    const REPO_OWNER = 'folana793-cmd';
+    const REPO_NAME = 'fulana-catalog';
+    const SESSION_KEY = 'fulana_admin_auth_v1';
+    const GH_TOKEN_KEY = 'fulana_admin_gh_token';
+
+    let products = [];
+    let hasUnsaved = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function markUnsaved(flag) {
+      hasUnsaved = flag;
+      document.getElementById('unsaved-indicator').classList.toggle('hidden', !flag);
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('./products.json?v=' + Date.now());
+        if (res.ok) products = await res.json();
+      } catch {
+        products = [];
+      }
+      renderCategoryFilter();
+      renderAdminGrid();
+    }
+
+    function renderCategoryFilter() {
+      const sel = document.getElementById('admin-cat-filter');
+      const prev = sel.value;
+      const cats = ['الكل', ...new Set(products.map(p => p.category))];
+      sel.innerHTML = cats.map(c => `<option value="${c}">${c === 'الكل' ? 'كل الأقسام' : c}</option>`).join('');
+      if (cats.includes(prev)) sel.value = prev;
+    }
+
+    function renderAdminGrid() {
+      const q = document.getElementById('admin-search').value.trim().toLowerCase();
+      const cat = document.getElementById('admin-cat-filter').value;
+      const list = products.filter(p => {
+        if (cat !== 'الكل' && p.category !== cat) return false;
+        if (!q) return true;
+        return `${p.sku} ${p.nameAr} ${p.nameEn} ${p.category} ${p.fabric}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById('product-count-badge').textContent = `${products.length} موديل`;
+      const grid = document.getElementById('admin-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-[#7a756e]">لا توجد موديلات مطابقة</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div class="bg-white border border-[#e5e1d8] rounded-xl p-3.5 flex gap-3 items-start shadow-xs">
+          <div class="w-16 h-20 rounded-lg bg-[#eae7e1] overflow-hidden shrink-0 flex items-center justify-center border border-[#e5e1d8]">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.nameAr}" class="w-full h-full object-cover" />`
+              : `<span class="text-[11px] font-mono text-[#7a756e]">${p.sku}</span>`}
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#f7f5f0] text-[#193131]">${p.sku}</span>
+              <span class="text-[11px] text-[#7a756e]">${p.category}</span>
+            </div>
+            <h3 class="text-xs font-bold text-[#193131] truncate">${p.nameAr}</h3>
+            <p class="text-xs font-extrabold text-[#173b32]">${Math.round(p.priceEGP).toLocaleString('en-US')} ج.م</p>
+            <p class="text-[11px] text-[#7a756e] truncate">${(p.colors || []).join('، ')} • ${(p.sizes || []).join(', ')}</p>
+            <div class="flex items-center gap-2 pt-1.5">
+              <button type="button" data-edit-id="${p.id}" class="text-xs px-2.5 py-1 rounded bg-[#f7f5f0] hover:bg-[#e5e1d8] text-[#193131] font-semibold cursor-pointer">تعديل</button>
+              <button type="button" data-del-id="${p.id}" class="text-xs px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 font-semibold cursor-pointer">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-edit-id]').forEach(b => b.addEventListener('click', () => openEditor(b.dataset.editId)));
+      grid.querySelectorAll('[data-del-id]').forEach(b => b.addEventListener('click', () => {
+        const item = products.find(x => x.id === b.dataset.delId);
+        if (item && confirm(`حذف الموديل "${item.nameAr}"؟`)) {
+          products = products.filter(x => x.id !== b.dataset.delId);
+          markUnsaved(true);
+          renderCategoryFilter();
+          renderAdminGrid();
+          showToast('تم حذف الموديل');
+        }
+      }));
+    }
+
+    function openEditor(id) {
+      const form = document.getElementById('product-form');
+      form.reset();
+      document.getElementById('edit-id').value = id || '';
+      if (id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('editor-title').textContent = `تعديل: ${p.nameAr}`;
+        document.getElementById('f-nameAr').value = p.nameAr || '';
+        document.getElementById('f-nameEn').value = p.nameEn || '';
+        document.getElementById('f-sku').value = p.sku || '';
+        document.getElementById('f-category').value = p.category || '';
+        document.getElementById('f-priceEGP').value = p.priceEGP || '';
+        document.getElementById('f-colors').value = (p.colors || []).join(', ');
+        document.getElementById('f-sizes').value = (p.sizes || []).join(', ');
+        document.getElementById('f-fabric').value = p.fabric || '';
+        document.getElementById('f-sizeNote').value = p.sizeNote || '';
+        document.getElementById('f-image-url').value = (p.image && p.image.startsWith('http')) ? p.image : '';
+        document.getElementById('f-desc').value = p.desc || '';
+      } else {
+        document.getElementById('editor-title').textContent = 'إضافة موديل جديد';
+        document.getElementById('f-sku').value = 'FL-' + (products.length + 101);
+        document.getElementById('f-colors').value = 'أسود, بيج, نبيتي';
+        document.getElementById('f-sizes').value = 'S, M, L, XL';
+      }
+      document.getElementById('editor-modal').classList.remove('hidden');
+    }
+
+    function compressImage(file) {
+      return new Promise(resolve => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 540;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement('canvas');
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-id').value;
+      const existing = editId ? products.find(x => x.id === editId) : null;
+      const file = document.getElementById('f-image-file').files[0];
+      const urlVal = document.getElementById('f-image-url').value.trim();
+      let finalImg = existing ? existing.image : '';
+      if (file) finalImg = await compressImage(file);
+      else if (urlVal) finalImg = urlVal;
+
+      const obj = {
+        id: editId || ('fl-' + Date.now()),
+        sku: document.getElementById('f-sku').value.trim(),
+        category: document.getElementById('f-category').value.trim() || 'فساتين',
+        nameAr: document.getElementById('f-nameAr').value.trim(),
+        nameEn: document.getElementById('f-nameEn').value.trim(),
+        priceEGP: Math.round(parseFloat(document.getElementById('f-priceEGP').value) || 0),
+        colors: document.getElementById('f-colors').value.split(/[,،]/).map(s => s.trim()).filter(Boolean),
+        sizes: document.getElementById('f-sizes').value.split(/[,،]/).map(s => s.trim()).filter(Boolean),
+        fabric: document.getElementById('f-fabric').value.trim() || 'خامة ممتازة',
+        sizeNote: document.getElementById('f-sizeNote').value.trim(),
+        desc: document.getElementById('f-desc').value.trim(),
+        silhouette: existing ? (existing.silhouette || 'dress') : 'dress',
+        image: finalImg
+      };
+      if (obj.colors.length === 0) obj.colors = ['أسود'];
+      if (obj.sizes.length === 0) obj.sizes = ['Free Size'];
+
+      if (existing) {
+        Object.assign(existing, obj);
+      } else {
+        products.unshift(obj);
+      }
+      markUnsaved(true);
+      renderCategoryFilter();
+      renderAdminGrid();
+      document.getElementById('editor-modal').classList.add('hidden');
+      showToast('تم حفظ الموديل — اضغط "نشر التعديلات للموقع" عند الانتهاء');
+    });
+
+    // CSV Import
+    document.getElementById('run-csv-btn').addEventListener('click', () => {
+      const raw = document.getElementById('csv-text').value.trim();
+      if (!raw) return;
+      let added = 0;
+      raw.split('\n').forEach((line, idx) => {
+        const cols = line.split(',').map(c => c.trim());
+        if (cols.length < 5) return;
+        const [sku, nameAr, nameEn, category, priceStr, colorsStr, sizesStr, fabric, desc] = cols;
+        const priceEGP = parseFloat(priceStr);
+        if (!nameAr || isNaN(priceEGP)) return;
+        products.unshift({
+          id: 'fl-csv-' + Date.now() + '-' + idx,
+          sku: sku || ('FL-' + (products.length + 101)),
+          nameAr,
+          nameEn: nameEn || '',
+          category: category || 'فساتين',
+          priceEGP: Math.round(priceEGP),
+          colors: colorsStr ? colorsStr.split('|').map(s => s.trim()).filter(Boolean) : ['أسود'],
+          sizes: sizesStr ? sizesStr.split('|').map(s => s.trim()).filter(Boolean) : ['Free Size'],
+          fabric: fabric || 'خامة ممتازة',
+          desc: desc || '',
+          silhouette: 'dress',
+          image: ''
+        });
+        added++;
+      });
+      if (added > 0) {
+        markUnsaved(true);
+        renderCategoryFilter();
+        renderAdminGrid();
+        document.getElementById('csv-text').value = '';
+        document.getElementById('csv-modal').classList.add('hidden');
+        showToast(`تمت إضافة ${added} موديل بنجاح`);
+      } else {
+        showToast('تأكد من تنسيق السطور');
+      }
+    });
+
+    // Download JSON
+    document.getElementById('download-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'products.json';
+      a.click();
+      showToast('تم تحميل ملف products.json');
+    });
+
+    // Publish directly to GitHub Pages via Contents API
+    document.getElementById('publish-github-btn').addEventListener('click', () => {
+      document.getElementById('gh-token-input').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+      document.getElementById('publish-status').classList.add('hidden');
+      document.getElementById('publish-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('confirm-publish-btn').addEventListener('click', async () => {
+      const token = document.getElementById('gh-token-input').value.trim();
+      const statusEl = document.getElementById('publish-status');
+      if (!token) {
+        statusEl.textContent = 'أدخل GitHub Token أولاً';
+        statusEl.className = 'text-center font-semibold text-red-600';
+        return;
+      }
+      localStorage.setItem(GH_TOKEN_KEY, token);
+      statusEl.textContent = 'جاري النشر على الموقع...';
+      statusEl.className = 'text-center font-semibold text-[#193131]';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/products.json`;
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        const existing = getRes.ok ? await getRes.json() : null;
+        const jsonStr = JSON.stringify(products, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Update wholesale catalog products via Admin panel',
+            content: contentB64,
+            sha: existing ? existing.sha : undefined
+          })
+        });
+
+        if (!putRes.ok) throw new Error('تأكد من صلاحية التوكن (repo write)');
+        markUnsaved(false);
+        statusEl.textContent = 'تم النشر بنجاح! ستظهر التعديلات للعملاء خلال 30 ثانية.';
+        statusEl.className = 'text-center font-semibold text-green-700';
+      } catch (err) {
+        statusEl.textContent = err.message || 'فشل النشر';
+        statusEl.className = 'text-center font-semibold text-red-600';
+      }
+    });
+
+    // Modal & UI bindings
+    document.getElementById('open-add-btn').addEventListener('click', () => openEditor(''));
+    document.getElementById('close-editor-btn').addEventListener('click', () => document.getElementById('editor-modal').classList.add('hidden'));
+    document.getElementById('open-csv-btn').addEventListener('click', () => document.getElementById('csv-modal').classList.remove('hidden'));
+    document.getElementById('close-csv-btn').addEventListener('click', () => document.getElementById('csv-modal').classList.add('hidden'));
+    document.getElementById('close-publish-btn').addEventListener('click', () => document.getElementById('publish-modal').classList.add('hidden'));
+    document.getElementById('admin-search').addEventListener('input', renderAdminGrid);
+    document.getElementById('admin-cat-filter').addEventListener('change', renderAdminGrid);
+
+    // Auth Handling
+    function enterApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      loadProducts();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('admin-pass').value === ADMIN_PASS) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        enterApp();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    if (sessionStorage.getItem(SESSION_KEY) === '1') enterApp();
+  </script>
+</body>
+</html>

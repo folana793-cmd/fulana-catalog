@@ -407,8 +407,8 @@
       }
     }
 
-    // Managed Wholesale Collection (Updated via Antigravity)
-    const PRODUCTS = [
+    // Managed Wholesale Collection (Loaded live from products.json with fallback)
+    let PRODUCTS = [
       {
         id: 'fl-101', sku: 'FL-101', category: 'شتوي',
         nameAr: 'كوت شتوي بجيوب وحزام منفصل',
@@ -1182,11 +1182,27 @@
       }
     });
 
+    async function loadProductsFromJSON() {
+      try {
+        const res = await fetch('./products.json?v=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          PRODUCTS = data;
+          renderCategories();
+          renderCatalog();
+        }
+      } catch {
+        // Keep embedded fallback products
+      }
+    }
+
     // Init
     updateCurrencyNotice();
     renderCategories();
     renderCatalog();
     updateCartUI();
+    loadProductsFromJSON();
     fetchLiveRates();
   </script>
 </body>
